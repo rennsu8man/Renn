@@ -1,0 +1,11 @@
+# The app (Nuxt 3, npm) is committed as renn-am.zip, so the build first extracts
+# it into the repository root, then installs dependencies and runs the Nuxt build.
+[build]
+  command = "unzip -oq renn-am.zip && npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # nuxt.config.ts pins Nitro to the Vercel preset; this overrides it for
+  # `nuxt build` so the server output is generated for Netlify Functions.
+  NITRO_PRESET = "netlify"
